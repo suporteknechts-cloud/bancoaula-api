@@ -20,7 +20,7 @@ API REST de estudo para cadastro de agências, clientes e contas, movimentaçõe
 Na raiz do repositório:
 
 ```powershell
-git clone https://github.com/suporteknechts-cloud/bancoaula-api.git
+git clone --branch develop https://github.com/suporteknechts-cloud/bancoaula-api.git
 cd bancoaula-api
 dotnet tool restore
 dotnet restore src/BancoAula.Api/BancoAula.Api.csproj
@@ -41,7 +41,7 @@ Defina uma chave aleatória e privada com pelo menos 32 bytes no lugar do exempl
 dotnet ef migrations script --project src/BancoAula.Api --output database/001-criacao-inicial.sql
 ```
 
-O script em `database/` contém as migrations disponíveis; execute-o em um banco apropriado e vazio, sem reaplicá-lo sobre um banco já migrado.
+O script em `database/` contém as migrations disponíveis; execute-o em um banco apropriado e vazio, sem reaplicá-lo sobre um banco já migrado. No `sqlcmd`, use a opção `-I` para habilitar QUOTED_IDENTIFIER, necessária aos índices filtrados do Identity: `sqlcmd -b -I -S 'localhost\SQLEXPRESS' -E -d NOME_DO_BANCO_VAZIO -i database/001-criacao-inicial.sql`.
 
 ## Endpoints principais
 
@@ -77,5 +77,3 @@ A listagem de contas aceita `clienteId`, `agenciaId`, `tipo` e `ativa`; o extrat
 ## Limitações e apresentação
 
 Este é um projeto didático sem integração com provedores financeiros. O login JWT protege os endpoints de movimentações, empréstimos e cartões; a aplicação ainda não limita os dados por usuário, portanto não é adequada para uso bancário real. O vídeo de demonstração deve ser adicionado aqui quando estiver disponível.
-
-
