@@ -20,7 +20,7 @@ API REST de estudo para cadastro de agências, clientes e contas, movimentaçõe
 Na raiz do repositório:
 
 ```powershell
-git clone --branch develop https://github.com/suporteknechts-cloud/bancoaula-api.git
+git clone https://github.com/suporteknechts-cloud/bancoaula-api.git
 cd bancoaula-api
 dotnet tool restore
 dotnet restore src/BancoAula.Api/BancoAula.Api.csproj
