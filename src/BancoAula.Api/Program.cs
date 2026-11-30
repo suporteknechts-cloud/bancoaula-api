@@ -61,6 +61,15 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document,
         }
     }
     return Task.CompletedTask;
+}).AddSchemaTransformer((schema, context, cancellationToken) =>
+{
+    var tipo = Nullable.GetUnderlyingType(context.JsonTypeInfo.Type) ?? context.JsonTypeInfo.Type;
+    if (tipo.IsEnum)
+    {
+        schema.Type = JsonSchemaType.String;
+        schema.Enum = Enum.GetNames(tipo).Select(nome => (System.Text.Json.Nodes.JsonNode)System.Text.Json.Nodes.JsonValue.Create(nome)!).ToList();
+    }
+    return Task.CompletedTask;
 }));
 
 var app = builder.Build();
@@ -80,5 +89,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-
