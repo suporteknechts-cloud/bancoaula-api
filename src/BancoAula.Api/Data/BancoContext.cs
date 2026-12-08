@@ -17,13 +17,9 @@ public class BancoContext(DbContextOptions<BancoContext> options) : IdentityDbCo
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Cartao>().Property(x => x.Numero).HasMaxLength(16);
         modelBuilder.Entity<Cartao>().HasIndex(x => x.Numero).IsUnique();
-        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Cartao>().Property(x => x.NomeImpresso).HasMaxLength(100);
-        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Cartao>().Property(x => x.Limite).HasPrecision(12, 2);
-        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Cartao>().Property(x => x.LimiteDisponivel).HasPrecision(12, 2);
-        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Cartao>().Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
         modelBuilder.Entity<Cartao>().HasOne(x => x.Conta).WithMany().HasForeignKey(x => x.ContaId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<CompraCartao>().Property(x => x.Valor).HasPrecision(12, 2);
