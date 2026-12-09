@@ -76,4 +76,8 @@ A listagem de contas aceita `clienteId`, `agenciaId`, `tipo` e `ativa`; o extrat
 
 ## Limitações e apresentação
 
-Este é um projeto didático sem integração com provedores financeiros. O login JWT protege os endpoints de movimentações, empréstimos e cartões; a aplicação ainda não limita os dados por usuário, portanto não é adequada para uso bancário real. O vídeo de demonstração deve ser adicionado aqui quando estiver disponível.
+Este é um projeto didático sem integração com provedores financeiros. O login JWT protege os endpoints de movimentações, empréstimos e cartões; a aplicação ainda não limita os dados por usuário, portanto não é adequada para uso bancário real.
+
+## Vídeo de apresentação
+
+[Assistir à demonstração do projeto](https://youtu.be/A0fg_bIv4lE)
