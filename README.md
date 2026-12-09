@@ -43,6 +43,24 @@ dotnet ef migrations script --project src/BancoAula.Api --output database/001-cr
 
 O script em `database/` contém as migrations disponíveis; execute-o em um banco apropriado e vazio, sem reaplicá-lo sobre um banco já migrado. No `sqlcmd`, use a opção `-I` para habilitar QUOTED_IDENTIFIER, necessária aos índices filtrados do Identity: `sqlcmd -b -I -S 'localhost\SQLEXPRESS' -E -d NOME_DO_BANCO_VAZIO -i database/001-criacao-inicial.sql`.
 
+## Alternativa se a chave JWT não for carregada
+
+Se a mensagem `Configure Jwt:Chave com pelo menos 32 bytes` aparecer, gere uma chave temporária no PowerShell, a partir da raiz do projeto:
+
+```powershell
+$bytesJwt = New-Object byte[] 48
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytesJwt)
+$env:Jwt__Chave = [Convert]::ToBase64String($bytesJwt)
+```
+
+Na **mesma janela**, configure também a variável de conexão se necessário e execute:
+
+```powershell
+dotnet ef database update --project src/BancoAula.Api
+dotnet run --project src/BancoAula.Api
+```
+
+A chave fica somente nessa sessão do PowerShell; ao fechar a janela será necessário configurá-la novamente. Gerar uma chave nova invalida os tokens criados com a chave anterior. Para manter uma chave de desenvolvimento entre sessões, use a opção `user-secrets` descrita acima. Nunca publique a chave ou a inclua no repositório.
 ## Endpoints principais
 
 | Recurso | Operações |
